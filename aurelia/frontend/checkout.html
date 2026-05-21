@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | AURELIA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            text-align: center;
+        }
+        .page-title {
+            font-size: 3.5rem;
+            color: var(--color-platinum);
+            margin-bottom: 1rem;
+        }
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        .checkout-summary {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 3rem;
+            border: 1px solid var(--glass-border);
+        }
+        .checkout-summary h3 {
+            font-size: 1.5rem;
+            color: var(--color-platinum);
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+        }
+        .checkout-total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            color: var(--color-platinum);
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            font-family: var(--font-secondary);
+        }
+        @media (max-width: 768px) {
+            .checkout-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Shared navbar injected here by navbar.js -->
+    <div id="navbar-root"></div>
+
+    <main>
+        <div class="page-header container fade-in">
+            <h1 class="page-title">Secure Checkout</h1>
+            <p style="color:#aaa;">Finalize your curated selection.</p>
+        </div>
+
+        <section class="section container">
+            <div class="checkout-layout fade-in">
+                <div class="checkout-form-container">
+                    <form id="checkout-form">
+                        <div class="form-group">
+                            <label for="shipping-name">Full Name</label>
+                            <input type="text" id="shipping-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipping-address">Shipping Address</label>
+                            <input type="text" id="shipping-address" class="form-control" required>
+                        </div>
+                        <div class="form-group"
+                            style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div>
+                                <label for="cc-num">Card Number</label>
+                                <input type="text" id="cc-num" class="form-control"
+                                    placeholder="0000 0000 0000 0000" required>
+                            </div>
+                            <div>
+                                <label for="cc-exp">Expiry</label>
+                                <input type="text" id="cc-exp" class="form-control"
+                                    placeholder="MM/YY" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn"
+                            style="width: 100%; margin-top: 1rem;">Process Payment</button>
+                    </form>
+                </div>
+
+                <div class="checkout-summary">
+                    <h3>Order Summary</h3>
+                    <div id="checkout-items" style="display: flex; flex-direction: column; gap: 1.5rem;"></div>
+                    <div class="checkout-total-row">
+                        <span>Total</span>
+                        <span id="checkout-total">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Drawer (available on checkout for cart edits) -->
+    <div class="cart-drawer-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>Your Selection</h2>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-amount">$0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat FAB & Window -->
+    <div class="chat-fab" id="chat-fab">
+        <svg viewBox="0 0 24 24">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+        </svg>
+    </div>
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <h3>AURELIA Concierge</h3>
+            <button class="chat-close" id="chat-close">&times;</button>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="chat-msg agent">Welcome to AURELIA. How may I assist with your order today?</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chat-input" placeholder="Inquire about a piece...">
+            <button class="chat-send" id="chat-send">Send</button>
+        </div>
+    </div>
+
+    <!-- Load order: navbar.js first, script.js second -->
+    <script src="navbar.js"></script>
+    <script src="script.js"></script>
+
+    <!-- Checkout-specific payment handler -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkoutForm = document.getElementById('checkout-form');
+            if (!checkoutForm) return;
+
+            const API_BASE_URL = '';
+
+            checkoutForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!cart || cart.length === 0) {
+                    alert('Your cart is empty.');
+                    return;
+                }
+
+                const btn = checkoutForm.querySelector('button[type="submit"]');
+                const originalText = btn.textContent;
+                btn.textContent = 'Authenticating Webhook...';
+                btn.disabled = true;
+
+                try {
+                    const res = await fetch(`${API_BASE_URL}/api/v1/checkout`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            items: cart.map(i => ({
+                                product_id: i.id,
+                                quantity: i.quantity
+                            })),
+                            total_amount: cart.reduce((s, i) => s + (i.price * i.quantity), 0),
+                            address: document.getElementById('shipping-address').value,
+                        }),
+                    });
+
+                    const data = await res.json();
+
+                    if (res.ok) {
+                        alert(`${data.message}\nTracking ID: ${data.order_id}`);
+                        cart = [];
+                        localStorage.removeItem('aurelia_cart');
+                        window.location.href = 'index.html';
+                    } else {
+                        alert(data.detail || 'Payment failed. Please try again.');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('Payment processing error. Please check your connection.');
+                } finally {
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

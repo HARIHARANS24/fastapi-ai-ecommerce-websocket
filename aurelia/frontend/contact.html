@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | AURELIA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            text-align: center;
+        }
+        .page-title {
+            font-size: 3.5rem;
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+        }
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        .contact-info {
+            padding-right: 2rem;
+        }
+        .contact-info h3 {
+            font-size: 2rem;
+            color: var(--color-gold);
+            margin-bottom: 1.5rem;
+        }
+        .contact-info p {
+            margin-bottom: 1rem;
+            color: #ccc;
+        }
+        .contact-form-container {
+            background: rgba(15, 15, 15, 0.8);
+            padding: 3rem;
+            border: 1px solid #333;
+            border-radius: 4px;
+        }
+        @media (max-width: 768px) {
+            .contact-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Shared navbar injected here by navbar.js -->
+    <div id="navbar-root"></div>
+
+    <main>
+        <div class="page-header container fade-in">
+            <h1 class="page-title">Concierge &amp; Inquiries</h1>
+            <p>We await your correspondence.</p>
+        </div>
+
+        <section class="section container">
+            <div class="contact-layout fade-in">
+                <div class="contact-info">
+                    <h3>At Your Service</h3>
+                    <p>For bespoke requests, private viewing appointments, or inquiries regarding our current
+                        collection, our dedicated concierge team is available to assist you.</p>
+                    <br>
+                    <p><strong>Email:</strong> concierge@aurelia-luxury.com</p>
+                    <p><strong>Phone:</strong> +1 (800) 555-0199</p>
+                    <p><strong>Boutique:</strong> 5th Avenue, New York City, NY</p>
+                </div>
+
+                <div class="contact-form-container">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inquiry">Your Inquiry</label>
+                            <textarea id="inquiry" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Aurelia</div>
+            <p class="footer-copy">&copy; 2026 AURELIA. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>Your Selection</h2>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-amount">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary checkout-btn">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <!-- Chat FAB & Window -->
+    <div class="chat-fab" id="chat-fab">
+        <svg viewBox="0 0 24 24">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+        </svg>
+    </div>
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <h3>AURELIA Concierge</h3>
+            <button class="chat-close" id="chat-close">&times;</button>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="chat-msg agent">Welcome to AURELIA. I am your personal concierge. How may I elevate your
+                wardrobe today?</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chat-input" placeholder="Inquire about a piece...">
+            <button class="chat-send" id="chat-send">Send</button>
+        </div>
+    </div>
+
+    <!-- Load order: navbar.js first, script.js second -->
+    <script src="navbar.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

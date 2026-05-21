@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIA | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        .dashboard-container {
+            padding: 150px 0 80px;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 4rem;
+        }
+        .dashboard-nav {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            height: fit-content;
+        }
+        .dashboard-nav ul { list-style: none; }
+        .dashboard-nav li { margin-bottom: 1rem; }
+        .dashboard-nav a {
+            color: #aaa;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        .dashboard-nav a:hover,
+        .dashboard-nav a.active {
+            color: var(--color-platinum);
+            font-weight: 600;
+        }
+        .dashboard-content {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            padding: 3rem;
+        }
+        .dashboard-content h2 {
+            color: var(--color-platinum);
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+        }
+        #login-section {
+            text-align: center;
+            max-width: 400px;
+            margin: 150px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Shared navbar injected here by navbar.js -->
+    <div id="navbar-root"></div>
+
+    <main class="container">
+
+        <!-- Login Form (visible if not authenticated) -->
+        <section id="login-section" class="fade-in">
+            <h2 style="color:var(--color-platinum); margin-bottom: 1rem;">Client Portal</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <input type="text" id="username" class="form-control"
+                        placeholder="Username" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" class="form-control"
+                        placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn">Authenticate</button>
+            </form>
+            <p style="margin-top:1rem; font-size:0.8rem; color:#888;">
+                For demo purposes, use any username/password. It will register you on the first try.
+            </p>
+        </section>
+
+        <!-- Dashboard (visible if authenticated) -->
+        <section id="dashboard-section" class="dashboard-container fade-in" style="display:none;">
+            <aside class="dashboard-nav">
+                <ul>
+                    <li><a href="#" class="active">Overview</a></li>
+                    <li><a href="#">Order History</a></li>
+                    <li><a href="#">Concierge Transcripts</a></li>
+                    <li><a href="#" id="logout-btn">Sign Out</a></li>
+                </ul>
+            </aside>
+            <div class="dashboard-content">
+                <h2>Welcome, <span id="user-display">Client</span></h2>
+                <p style="color:#aaa;">Your bespoke profile and order history.</p>
+                <div style="margin-top: 3rem;">
+                    <h3 style="color:var(--color-platinum); margin-bottom:1rem;">Recent Acquisitions</h3>
+                    <p style="color:#888; font-size:0.9rem;">No recent orders found.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Chat FAB & Window -->
+    <div class="chat-fab" id="chat-fab">
+        <svg viewBox="0 0 24 24">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+        </svg>
+    </div>
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <h3>AURELIA Concierge</h3>
+            <button class="chat-close" id="chat-close">&times;</button>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="chat-msg agent">Welcome to AURELIA. How may I assist you today?</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chat-input" placeholder="Inquire about a piece...">
+            <button class="chat-send" id="chat-send">Send</button>
+        </div>
+    </div>
+
+    <!-- Cart Drawer (for cart icon in shared navbar) -->
+    <div class="cart-drawer-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>Your Selection</h2>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-amount">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary checkout-btn">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <!-- Load order: navbar.js first, script.js second -->
+    <script src="navbar.js"></script>
+    <script src="script.js"></script>
+
+    <!-- Dashboard-specific auth logic -->
+    <script>
+        const API_BASE = '';
+
+        // Check existing token on load
+        const savedToken = localStorage.getItem('aurelia_token');
+        if (savedToken) checkAuth(savedToken);
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const u = document.getElementById('username').value.trim();
+            const p = document.getElementById('password').value;
+
+            try {
+                // Try register first (demo: first-time auto-register)
+                await fetch(`${API_BASE}/api/v1/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: u, password: p }),
+                });
+
+                // Then login
+                const formData = new URLSearchParams();
+                formData.append('username', u);
+                formData.append('password', p);
+
+                const res = await fetch(`${API_BASE}/api/v1/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData,
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    localStorage.setItem('aurelia_token', data.access_token);
+                    checkAuth(data.access_token);
+                } else {
+                    alert('Authentication failed. Please try again.');
+                }
+            } catch (err) {
+                console.error('Auth error:', err);
+                alert('Connection error. Is the server running?');
+            }
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('aurelia_token');
+            location.reload();
+        });
+
+        async function checkAuth(token) {
+            try {
+                const res = await fetch(`${API_BASE}/api/v1/users/me`, {
+                    headers: { 'Authorization': `Bearer ${token}` },
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('login-section').style.display = 'none';
+                    document.getElementById('dashboard-section').style.display = 'grid';
+                    document.getElementById('user-display').textContent = data.username;
+                } else {
+                    localStorage.removeItem('aurelia_token');
+                }
+            } catch (err) {
+                console.error('Token check failed:', err);
+                localStorage.removeItem('aurelia_token');
+            }
+        }
+    </script>
+
+</body>
+</html>

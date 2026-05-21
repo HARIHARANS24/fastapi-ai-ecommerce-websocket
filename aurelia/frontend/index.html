@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIA | Avant-Garde Cyber-Luxury</title>
+    <meta name="description" content="Discover the exclusive collection of handcrafted cyber-luxury fashion by AURELIA.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js for 3D Hero -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Marked.js for markdown rendering in chat -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Shared navbar injected here by navbar.js -->
+    <div id="navbar-root"></div>
+
+    <main>
+        <!-- WebGL 3D Hero -->
+        <section class="hero-3d">
+            <div id="canvas-container"></div>
+            <div class="hero-overlay">
+                <h1>Cyber-Luxury</h1>
+                <p>The Future of Immersive Haute Couture</p>
+                <button class="btn"
+                    onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">
+                    Discover the Catalog
+                </button>
+            </div>
+        </section>
+
+        <!-- Store Layout with Sidebar Filtering -->
+        <section id="collection" class="container store-layout">
+            <aside class="sidebar fade-in">
+                <h3>Refine Search</h3>
+                <br>
+                <form id="filter-form">
+                    <div class="filter-group">
+                        <h4>Category</h4>
+                        <label><input type="radio" name="category" value=""> All</label>
+                        <label><input type="radio" name="category" value="women"> Women</label>
+                        <label><input type="radio" name="category" value="men"> Men</label>
+                        <label><input type="radio" name="category" value="accessories"> Accessories</label>
+                    </div>
+                    <div class="filter-group">
+                        <h4>Material</h4>
+                        <label><input type="radio" name="material" value=""> All</label>
+                        <label><input type="radio" name="material" value="silk"> Italian Silk</label>
+                        <label><input type="radio" name="material" value="cashmere"> Cashmere</label>
+                        <label><input type="radio" name="material" value="leather"> Leather</label>
+                        <label><input type="radio" name="material" value="platinum"> Platinum</label>
+                    </div>
+                    <div class="filter-group">
+                        <h4>Sort By</h4>
+                        <select id="sort-select" class="form-control"
+                            style="background:transparent; color:#fff; border:1px solid #555;">
+                            <option value="" style="color:#000;">Featured</option>
+                            <option value="price_asc" style="color:#000;">Price: Low to High</option>
+                            <option value="price_desc" style="color:#000;">Price: High to Low</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn" id="apply-filters">Apply Filters</button>
+                </form>
+            </aside>
+
+            <div class="products-grid" id="products-container">
+                <!-- Populated dynamically via fetchProducts() -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Aurelia</div>
+            <p class="footer-copy">&copy; 2026 AURELIA CYBER-LUXURY. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>Your Selection</h2>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-amount">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn checkout-btn">Proceed to Secure Checkout</a>
+        </div>
+    </div>
+
+    <!-- WebSocket Chat Widget (Draggable) -->
+    <div class="chat-widget" id="chat-widget">
+        <div class="chat-header" id="chat-header">
+            <h3>AURELIA Intelligent Agent</h3>
+            <button class="chat-close" id="chat-close">&times;</button>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <!-- Messages rendered via WebSocket -->
+        </div>
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chat-input" placeholder="Inquire...">
+            <button class="chat-send" id="chat-send">Send</button>
+        </div>
+    </div>
+
+    <!-- Chat FAB -->
+    <div class="chat-fab" id="chat-fab">
+        <svg viewBox="0 0 24 24">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+        </svg>
+    </div>
+
+    <!-- navbar.js FIRST (injects header + hooks URL params) -->
+    <script src="navbar.js"></script>
+    <!-- script.js SECOND (defines fetchProducts on window) -->
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | AURELIA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            text-align: center;
+        }
+        .page-title {
+            font-size: 3.5rem;
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Shared navbar injected here by navbar.js -->
+    <div id="navbar-root"></div>
+
+    <main>
+        <div class="page-header container fade-in">
+            <h1 class="page-title">The House of Aurelia</h1>
+            <p>Redefining Luxury Since 2026</p>
+        </div>
+
+        <section class="section container">
+            <div class="editorial-grid">
+                <div class="editorial-content fade-in">
+                    <h2>Uncompromising Craftsmanship</h2>
+                    <p>AURELIA was born from a singular vision: to create garments that transcend temporary trends.
+                        Every thread is a testament to the dedication of our master artisans.</p>
+                    <p>We source only the finest materials globally. Our Italian silks are woven in centuries-old mills,
+                        while our cashmere is ethically hand-gathered from the high steppes.</p>
+                </div>
+                <img src="assets/uncompromising-craftsmanship.png" alt="Editorial Imagery" class="editorial-img fade-in">
+            </div>
+        </section>
+
+        <section class="section container">
+            <div class="editorial-grid" style="direction: rtl;">
+                <div class="editorial-content fade-in" style="direction: ltr;">
+                    <h2>The Obsidian Standard</h2>
+                    <p>We believe true luxury is whispered, not shouted. Our signature Obsidian and Champagne Gold
+                        aesthetic is a reflection of this ethos.</p>
+                    <p>Each piece is designed to be an heirloom, possessing a timeless elegance that only deepens with
+                        the passage of years.</p>
+                </div>
+                <img src="assets/the-obsidian-standard.png" alt="Editorial Imagery" class="editorial-img fade-in">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Aurelia</div>
+            <p class="footer-copy">&copy; 2026 AURELIA. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>Your Selection</h2>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-amount">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary checkout-btn">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <!-- Chat FAB & Window -->
+    <div class="chat-fab" id="chat-fab">
+        <svg viewBox="0 0 24 24">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+        </svg>
+    </div>
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <h3>AURELIA Concierge</h3>
+            <button class="chat-close" id="chat-close">&times;</button>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="chat-msg agent">Welcome to AURELIA. I am your personal concierge. How may I elevate your
+                wardrobe today?</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chat-input" placeholder="Inquire about a piece...">
+            <button class="chat-send" id="chat-send">Send</button>
+        </div>
+    </div>
+
+    <!-- Load order: navbar.js first, script.js second -->
+    <script src="navbar.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
